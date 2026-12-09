@@ -16,6 +16,9 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -33,6 +36,10 @@ EOT
       username_claim                = optional(string)
       username_prefix               = optional(string)
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

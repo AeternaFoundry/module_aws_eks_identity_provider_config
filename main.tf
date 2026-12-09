@@ -16,5 +16,13 @@ resource "aws_eks_identity_provider_config" "eks_identity_provider_configs" {
     username_claim                = each.value.oidc.username_claim
     username_prefix               = each.value.oidc.username_prefix
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
